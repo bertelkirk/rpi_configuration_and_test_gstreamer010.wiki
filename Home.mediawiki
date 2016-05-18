@@ -1,7 +1,6 @@
 Welcome to the rpi_configuration_and_test_gstreamer010 wiki!
 
 ==Configuration of Yocto (dora)  - for RaspberryPi==
-<br>
 <pre>
 mkdir ~/rpi
 cd ~/rpi
@@ -10,21 +9,41 @@ cd poky
 git clone -b dora git://git.yoctoproject.org/meta-raspberrypi
 git clone -b dora https://github.com/openembedded/meta-openembedded.git
 </pre>
-<br>
-<br>
+
 <br>
 
 ==Prepare build:==
-<br>
-<br>
 <pre>
 cd ~/rpi
 source ./poky/oe-init-build-env ./build
 </pre>
 <br>
+
+==Modify local.conf (adding raspberrypi and gstreamer+plugins + libav )==
+modify ~/rpi/build/local.conf and add following lines:
+<pre>
+BB_NUMBER_THREADS ?= "6"
+PARALLEL_MAKE ?= "-j 4"
+
+MACHINE  =  "raspberrypi"
+
+IMAGE_INSTALL_append +=  " \
+  gstreamer \
+  libav \
+  gst-plugins-base \
+  gst-plugins-good-meta \
+  gst-plugins-bad-meta \
+  gst-plugins-ugly-meta \
+  gst-meta-base \
+" 
+</pre>
 <br>
+
+
+
 
 ==Testing WebCam -> /dev/fb0:==
 <pre>
 gst-launch v4l2src ! video/x-raw-yuv,format=\(fourcc\)YUY2,width=640,height=480 ! ffmpegcolorspace ! fbdevsink device=/dev/fb0
 </pre>
+<br>
