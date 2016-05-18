@@ -39,7 +39,12 @@ IMAGE_INSTALL_append +=  " \
 </pre>
 <br>
 
-
+== Bitbake rootfs ==
+<pre>
+bitbake rpi-basic-image
+</pre>
+Finally move generated rootfs to sdcard!!
+<br>
 
 
 ==Testing WebCam -> /dev/fb0:==
