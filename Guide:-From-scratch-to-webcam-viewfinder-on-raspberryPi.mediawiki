@@ -47,6 +47,13 @@ Finally move generated rootfs to sdcard!!
 
 ==Testing WebCam -> /dev/fb0:==
 <pre>
+Listing all available videoSource formats:
+avconv  -f video4linux2 -list_formats all -i /dev/video0
+
+Preview webcamera on monitor:(yuv)
+gst-launch v4l2src ! video/x-raw-yuv,format=\(fourcc\)YUY2,width=640,height=480 ! ffmpegcolorspace ! fbdevsink device=/dev/fb0
+
+Preview webcamera on monitor:(mjpeg)
 gst-launch v4l2src ! video/x-raw-yuv,format=\(fourcc\)YUY2,width=640,height=480 ! ffmpegcolorspace ! fbdevsink device=/dev/fb0
 </pre>
 <br>
