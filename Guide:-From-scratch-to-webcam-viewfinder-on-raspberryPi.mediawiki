@@ -54,6 +54,6 @@ Preview webcamera on monitor:(yuv)
 gst-launch v4l2src ! video/x-raw-yuv,format=\(fourcc\)YUY2,width=640,height=480 ! ffmpegcolorspace ! fbdevsink device=/dev/fb0
 
 Preview webcamera on monitor:(mjpeg)
-gst-launch v4l2src ! video/x-raw-yuv,format=\(fourcc\)YUY2,width=640,height=480 ! ffmpegcolorspace ! fbdevsink device=/dev/fb0
+gst-launch v4l2src ! image/jpeg,width=640,height=480,framerate=15/1 ! jpegdec ! ffmpegcolorspace ! fbdevsink device=/dev/fb0
 </pre>
 <br>
