@@ -17,7 +17,7 @@ source ./poky/oe-init-build-env ./build
 </pre>
 <br>
 
-==Modify local.conf (adding raspberrypi and gstreamer+plugins + libav )==
+==Modify local.conf (adding raspberrypi and gstreamer+plugins + libav + opencv)==
 modify ~/rpi/build/local.conf and add following lines:
 <pre>
 BB_NUMBER_THREADS ?= "6"
@@ -28,6 +28,8 @@ MACHINE  =  "raspberrypi"
 IMAGE_INSTALL_append +=  " \
   gstreamer \
   libav \
+  opencv \
+  opencv-samples \
   gst-plugins-base \
   gst-plugins-good-meta \
   gst-plugins-bad-meta \
@@ -57,3 +59,6 @@ Preview webcamera on monitor:(mjpeg)
 gst-launch v4l2src ! image/jpeg,width=640,height=480,framerate=15/1 ! jpegdec ! ffmpegcolorspace ! fbdevsink device=/dev/fb0
 </pre>
 <br>
+
+
+useful links: http://wiki.oz9aec.net/index.php/Gstreamer_cheat_sheet
