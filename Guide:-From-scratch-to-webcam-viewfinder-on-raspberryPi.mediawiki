@@ -30,6 +30,7 @@ IMAGE_INSTALL_append +=  " \
   libav \
   opencv \
   opencv-samples \
+  opencv-apps \
   gst-plugins-base \
   gst-plugins-good-meta \
   gst-plugins-bad-meta \
